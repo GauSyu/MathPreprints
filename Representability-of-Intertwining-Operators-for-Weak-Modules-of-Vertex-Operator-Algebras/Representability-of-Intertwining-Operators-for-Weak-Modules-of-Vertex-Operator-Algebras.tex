@@ -327,8 +327,12 @@ naturally in $X$.
 The identity of $\mathcal{R}_{\lr}(V')$ therefore determines a dinatural family through which every other dinatural family factors uniquely.
 This gives precisely the universal property of the coend, hence
 \begin{mainthm}\label{thm:restricted-coend-intro}
-  Let $V$ be a vertex operator algebra. Then
-  $\displaystyle \mathcal{R}_{\lr}(V') \cong \int^{M\in\mathfrak{M}^r_V} M\otimes M'$.
+  Let $V$ be a vertex operator algebra. The coend of $-\otimes-'$
+  over restricted $V$-modules exists in $\mathfrak{M}^w_{V\otimes V}$
+  and satisfies
+  \[
+    \mathcal{R}_{\lr}(V') \cong \int^{M\in\mathfrak{M}^r_V} M\otimes M'.
+  \]
 \end{mainthm}
 
 % To summarize, we have the following:
@@ -538,7 +542,7 @@ The operators $ L^{\mathtt{I}}(0) $ and $ L^{\mathtt{II}}(0)$ commute and satisf
   \[
     r \colon \langle m\rangle_{\mathtt{I}} \longrightarrow \Hom_U\ab\big(\langle m\rangle_{\mathtt{II}}, X),
   \]
-  sending $r(m)$ to $\iota$.
+  with $r(m)=\iota$.
   Composing $r\otimes\id_{\langle m\rangle_{\mathtt{II}}}$ with the canonical evaluation map gives
   \[
     f \colon \langle m\rangle_{\mathtt{I}} \otimes \langle m\rangle_{\mathtt{II}} \longrightarrow X,
@@ -905,50 +909,43 @@ We must check that these actions are independent of the chosen presentation.
 \end{theorem}
 
 \begin{proof}
-  By \eqref{eq:regular-left-right-actions}, $\psi^{W}_{M,N}$ takes values in $\Hom_{V \otimes V} \ab\big(M \otimes N, \mathcal{R}(W))$; its \textbf{injectivity} is immediate.
+  By \eqref{eq:regular-left-right-actions}, $\psi^{W}_{M,N}$ takes values in $\Hom_{V \otimes V} \ab\big(M \otimes N, \mathcal{R}(W))$. The map is \textbf{injective} by definition.
 
-  Now, we show that \textbf{$\psi^{W}_{M,N}$ is surjective}.
-  Take an arbitrary
+  For \textbf{surjectivity}, let
   \[
     \mathcal{J} \in \Hom_{V \otimes V} \ab\big(M \otimes N, \mathcal{R}(W)).
   \]
-  For $a\in M$ and $b\in N$, define
+  Define a bilinear map by setting, for $a\in M$ and $b\in N$,
   \[
-    \mathcal{J}(a,y)b := \mathcal{J}(a\otimes b) \in \mathcal{R}(W),
+    \mathcal{J}(a,y)b := \mathcal{J}(a\otimes b) \in \mathcal{R}(W).
   \]
-  which is linear in $a,b$.
-  We claim that $\mathcal{J}(-,y)$ is an intertwining operator of type $\binom{W}{M\;N}$.
-  For clarity, we assume $\mathcal{J}(a\otimes b) = \Y(a', y)b'$, where $a' \in M, b' \in N$ and $\Y \in \mathcal{I}\binom{W}{M\;N}$.
-  The logarithmic finiteness and truncation follow from \eqref{eq:regular-construction}.
-  Since $\mathcal{J}$ is a $V\otimes V$-module homomorphism, the derivative property of $\Y$ gives
-  \begin{equation}\label{eq:regular-translation}
-    \begin{aligned}
-      \mathcal{J}\ab\big(L(-1)a,y)b
-      &=\mathcal{J}\ab\big(L(-1)a\otimes b) 
-      = L^{\mathtt I}(-1)\mathcal{J}(a\otimes b) 
-      = L^{\mathtt I}(-1)\Y(a', y)b' \\
-      \overset{\text{\eqref{eq:regular-left-right-actions}}}&{=} 
-        \Y\ab\big(L^{\mathtt I}(-1)a', y)b' 
-      = \odv{y}\Y(a', y)b' 
-      =\odv{y}\mathcal{J}(a,y)b.
-    \end{aligned}
-  \end{equation}
-  Likewise,  the Jacobi identity of $\Y$ gives, for all $u\in V$,
-  \begin{equation}\label{eq:mixed-jacobi}
-    \begin{aligned}
-      \MoveEqLeft 
-      z^{-1}\delta\ab(\frac{x-y}{z})Y_W(u,x)\mathcal{J}(a,y)b
-        -z^{-1}\delta\ab(\frac{-y+x}{z})\mathcal{J}(a,y)Y_N(u,x)b \\
-      &= y^{-1}\delta\ab(\frac{x-z}{y})\mathcal{J}\ab\big(Y_M(u,z)a,y)b.
-    \end{aligned}
-  \end{equation}
-  Thus $\mathcal{J}(-,y)$ is an intertwining operator of type
-  $\binom{W}{M\;N}$. 
-  It is then clear that   $\psi^{W}_{M,N}\ab\big(\mathcal{J}(-,y))=\mathcal{J}$.
+  Logarithmic finiteness and lower truncation follow from \eqref{eq:regular-construction}.
 
-  Finally, we verify the \textbf{naturality}.
-  That is to check, for homomorphisms of weak $V$-modules $f\colon M_0\to M$ and $g\colon N_0\to N$,
-  the following diagram commutes:
+  Given $\phi(y)\in\mathcal{R}(W)$, choose a presentation $\phi(y)=\Y(p,y)q$ as in \eqref{eq:regular-construction}. By \eqref{eq:regular-left-right-actions}, the derivative property of $\Y$ gives
+  \begin{equation}\label{eq:regular-translation}
+    \cfv^{\mathtt{I}}_0\phi(y)=\odv{y}\phi(y).
+  \end{equation}
+  For $u\in V$, the Jacobi identity for $\Y$ becomes
+  \begin{align}
+    & z^{-1}\delta\ab\big(\frac{x-y}{z})Y_W(u,x)\phi(y)
+       -z^{-1}\delta\ab\big(\frac{-y+x}{z})Y^{\mathtt{II}}_{\mathcal{R}(W)}(u,x)\phi(y)
+       \notag\\
+    &\qquad =y^{-1}\delta\ab\big(\frac{x-z}{y})Y^{\mathtt{I}}_{\mathcal{R}(W)}(u,z)\phi(y).
+    \label{eq:mixed-jacobi}
+  \end{align}
+
+  Now put $\phi(y)=\mathcal{J}(a\otimes b)$. Since $\mathcal{J}$ is a $V\otimes V$-module homomorphism, $\cfv^{\mathtt{I}}_0\mathcal{J}(a\otimes b)=\mathcal{J}(L_M(-1)a\otimes b)$. Thus \eqref{eq:regular-translation} gives the derivative property for $\mathcal{J}(-,y)$. Also,
+  \[
+    \begin{aligned}
+      Y^{\mathtt{I}}_{\mathcal{R}(W)}(u,z)\mathcal{J}(a\otimes b)
+        &=\mathcal{J}\ab\big(Y_M(u,z)a\otimes b),\\
+      Y^{\mathtt{II}}_{\mathcal{R}(W)}(u,x)\mathcal{J}(a\otimes b)
+        &=\mathcal{J}\ab\big(a\otimes Y_N(u,x)b).
+    \end{aligned}
+  \]
+  Substituting these expressions into \eqref{eq:mixed-jacobi} gives the Jacobi identity for $\mathcal{J}(-,y)$. Hence $\mathcal{J}(-,y)$ is an intertwining operator of type $\binom{W}{M\;N}$, and $\psi^W_{M,N}(\mathcal{J}(-,y))=\mathcal{J}$.
+
+  For \textbf{naturality}, let $f\colon M_0\to M$ and $g\colon N_0\to N$ be homomorphisms of weak $V$-modules. The following diagram commutes by the definition of the maps $\psi^W_{M,N}$.
   \[
     \begin{tikzcd}
       \mathcal{I}\binom{W}{M,N}
@@ -961,7 +958,6 @@ We must check that these actions are independent of the chosen presentation.
       & \Hom_{V\otimes V} \ab\big(M_0\otimes N_0,\mathcal{R}(W))
     \end{tikzcd}
   \]
-  which is evident.
 \end{proof}
 
 
@@ -1060,7 +1056,11 @@ Moreover, since every cyclic submodule of a weak $V$-module is a restricted $V$-
   \[
     \mathcal{R}(W) = \sum_{i = 1}^s f_i(P \otimes P).
   \]
-  Thus $\mathcal{R}(W)$ is a restricted $V\otimes V$-module. This completes the proof.
+  Thus $\mathcal{R}(W)$ is a restricted $V\otimes V$-module.
+  The inclusion $C_2(V)\otimes V + V\otimes C_2(V) \subseteq C_2(V\otimes V)$
+  shows that $V\otimes V$ is $C_2$-cofinite.
+  Since $V\otimes V$ also has nonnegative integer weights, (R2)
+  implies that $\mathcal{R}(W)$ has finite length.
 \end{proof}
 
 \begin{remark}
@@ -1200,15 +1200,17 @@ The following can be found in \cite[Proposition 2.10]{McR23}.
 \end{proposition}
 
 \begin{proof}
-  Let $P$ and $Q$ be projective generators of $\mathfrak{M}^r_V$ and $\mathfrak{M}^r_U$, respectively. As discussed at the beginning of this section, they are also projective generators of the respective weak module categories. 
-  Then the adjunction
+  Let $P$ and $Q$ be projective generators of $\mathfrak{M}^r_V$ and $\mathfrak{M}^r_U$, respectively. Both have finite length and are therefore finitely generated. To see that $P$ is projective as a weak $V$-module, let $E\twoheadrightarrow F$ be a surjection of weak $V$-modules and $f\colon P\to F$ a homomorphism. Lift the images under $f$ of a finite generating set of $P$ to $E$. The submodule $E_0$ generated by these lifts is a finite sum of restricted cyclic submodules and is therefore restricted. Its image $F_0$ in $F$ is restricted and contains $f(P)$. By projectivity in $\mathfrak{M}^r_V$, $f\colon P\to F_0$ lifts along $E_0\twoheadrightarrow F_0$. The same argument shows that $Q$ is projective as a weak $U$-module.
+
+  For a weak $V\otimes U$-module $X$, the $V$-modes act pointwise on $\Hom_U(Q,X)$ since they commute with the $U$-action. Fix $u\in V$, $h\in\Hom_U(Q,X)$, and a finite generating set of $Q$. Lower truncation in $X$ implies that $u_nh$ vanishes on all the generators for sufficiently large $n$. Since $u_nh$ is $U$-linear, it follows that $u_nh=0$. The other weak $V$-module axioms hold pointwise. Since $Q$ is projective as a weak $U$-module, $\Hom_U(Q,-)$ is exact. The adjunction
   \[
-    \Hom_{V \otimes U}(P \otimes Q, -) \cong \Hom_V \ab\big(P, \Hom_U(Q, -))
+    \Hom_{V\otimes U}(P\otimes Q,-)\cong
+    \Hom_V\ab\big(P,\Hom_U(Q,-))
   \]
-  shows that $P\otimes Q$ is also projective as the above is a composition of exact functors.
-  On the other hand, Lemma~\ref{lem:cyclic-tensor-presentation} makes $P\otimes Q$ a generator of $\mathfrak{M}^w_{V\otimes U}$.
-  Since both $P$ and $Q$ are of finite length and hence finitely generated, we have that $P\otimes Q$ is a restricted $V \otimes U$-module. 
-  This finishes the proof that $P\otimes Q$ is a projective generator of $\mathfrak{M}^r_{V\otimes U}$.
+  now shows that $P\otimes Q$ is projective among weak
+  $V\otimes U$-modules.
+
+  As $P$ and $Q$ generate their respective weak module categories, Lemma~\ref{lem:cyclic-tensor-presentation} shows that $P\otimes Q$ generates $\mathfrak{M}^w_{V\otimes U}$. The weights of a finitely generated restricted module lie in the finitely many cosets of $\Z$ determined by the weight components of its generators, since modes shift weights by integers. The weights in each coset are bounded below. Thus the tensor product of two such modules is lower truncated in each coset. Only finitely many pairs of factor weights contribute to each total weight, so the generalized weight spaces are finite-dimensional. In particular, $P\otimes Q$ belongs to $\mathfrak{M}^r_{V\otimes U}$ and is a projective generator there.
 
   Set $A = \End_V(P)^{\opp}$ and $B = \End_U(Q)^{\opp}$. Both are finite-dimensional algebras.
   Lemma~\ref{lem:tensor-product-hom} identifies $\End_{V\otimes U}(P\otimes Q)^{\opp}$ with $A\otimes B$.
@@ -1663,7 +1665,8 @@ It is clear that the subcategory $\mathcal{G}_{\mathcal{A}, \mathcal{B}}$ is clo
 For a weak $V\otimes U$-module $X$, define
 \[
   \mathcal{S}_{\mathcal{A}, \mathcal{B}}(X)
-  = \ab\Big\{ f(a \otimes b) \Bigm\mid \ M \in \mathcal{A}, N \in \mathcal{B},\ a \in M, b \in N,\ f \in \Hom_{V\otimes U}(M\otimes N, X) \}
+  = \sum \ab\Big\{ \Image f \Bigm| M \in \mathcal{A},\, N \in \mathcal{B},\,
+    f \in \Hom_{V\otimes U}(M\otimes N, X) \}
   \subseteq X.
 \]
 Then, by the previous lemmas, $\mathcal{S}_{\mathcal{A}, \mathcal{B}}(X)$ is precisely the largest submodule of $X$ belonging to $\mathcal{G}_{\mathcal{A}, \mathcal{B}}$.
@@ -1719,20 +1722,14 @@ We fix the following terminology.
   Conversely, if $X$ is bi-generalized, its factor cyclic submodules $\langle m\rangle_{\mathtt{I}}$ and $\langle m\rangle_{\mathtt{II}}$ are generalized. Lemma~\ref{lem:cyclic-tensor-presentation} gives maps from their tensor products whose images recover each $m\in X$.
   Taking the direct sum of these maps shows that $X\in\mathcal{G}_{\mathcal{A}, \mathcal{B}}$.
 
-  It remains to show the two directions of \textbf{(3)}. 
-  First, observe that $M\otimes N$ is locally restricted whenever $M \in \mathcal{A}$ and $N \in \mathcal{B}$. 
-  Then, since the subcategory of locally restricted modules is closed under direct sums and quotients, every object of $\mathcal{G}_{\mathcal{A},\mathcal{B}}$ is locally restricted.
-  Conversely, let $X$ be a locally restricted $V \otimes U$-module.
-  Then $X$ is bi-generalized, hence spanned by joint generalized eigenvectors of $L^{\mathtt{I}}(0)$ and $L^{\mathtt{II}}(0)$.
-  For a common generalized eigenvector $m$ of weights $\alpha$ and $\beta$ respectively, set $Z=\langle m\rangle$, $M = \langle m\rangle_{\mathtt{I}}$ and $N = \langle m\rangle_{\mathtt{II}}$.
-  Then
+  For \textbf{(3)}, let $M\in\mathcal{A}$ and $N\in\mathcal{B}$. Any finite subset of $M\otimes N$ is contained in $M_0\otimes N_0$ for some finitely generated submodules $M_0\subseteq M$ and $N_0\subseteq N$. Since $M_0$ and $N_0$ are restricted, their tensor product is restricted by the weight calculation in the proof of Proposition~\ref{prop:deligne-module-categories}. Thus $M\otimes N$ is locally restricted, and so is every object of $\mathcal{G}_{\mathcal{A},\mathcal{B}}$ by closure under direct sums and quotients.
+
+  Conversely, suppose $X$ is locally restricted. In each cyclic $V\otimes U$-submodule of $X$, the generalized weight spaces for $L(0)$ are finite-dimensional and are preserved by $L^{\mathtt{I}}(0)$ and $L^{\mathtt{II}}(0)$. Since these operators commute, each such space decomposes into their joint generalized eigenspaces. Thus $X$ is spanned by joint generalized eigenvectors. For such a vector $m$ of respective weights $\alpha,\beta$, put $Z=\langle m\rangle$, $M=\langle m\rangle_{\mathtt{I}}$ and $N=\langle m\rangle_{\mathtt{II}}$. Since $L^{\mathtt{II}}(0)$ commutes with the $V$-action, $M$ lies in its generalized $\beta$-eigenspace. Likewise, $N$ lies in the generalized $\alpha$-eigenspace of $L^{\mathtt{I}}(0)$. Hence
   \[
     M_{(\lambda)}\subseteq Z_{(\lambda+\beta)},
     \qquad N_{(\mu)}\subseteq Z_{(\alpha+\mu)}.
   \]
-  These inclusions transfer finite-dimensionality and lower truncation from $Z$ to $M,N$, so both of them are restricted.
-  Lemma~\ref{lem:cyclic-tensor-presentation} then gives a surjection $M\otimes N\twoheadrightarrow Z$, hence $Z\in\mathcal{G}_{\mathcal{A},\mathcal{B}}$.
-  Since $\mathcal{G}_{\mathcal{A},\mathcal{B}}$ is closed under arbitrary direct sums and quotients, $X\in\mathcal{G}_{\mathcal{A},\mathcal{B}}$.
+  Since $Z$ is restricted, the inclusions show that $M$ and $N$ have finite-dimensional generalized weight spaces and satisfy lower truncation. Thus $M\in\mathcal{A}$ and $N\in\mathcal{B}$. Lemma~\ref{lem:cyclic-tensor-presentation} gives a homomorphism $M\otimes N\to X$ sending $m\otimes m$ to $m$. The images of these homomorphisms span $X$, so $X\in\mathcal{G}_{\mathcal{A},\mathcal{B}}$.
 \end{proof}
 
 We also consider finite-length inputs, using $C_1$-cofiniteness in the characterization below.
@@ -2608,7 +2605,7 @@ The preceding Hom identifications let us apply density to compare the largest bi
   \bibitem[Li02b]{Li02b}
   Haisheng Li.
   \newblock Regular representations and Huang-Lepowsky tensor functors for vertex operator algebras
-  \newblock \emph{J. Algebra}, 255: 422-462, 2022.
+  \newblock \emph{J. Algebra}, 255: 422-462, 2002.
 
   \bibitem[Li23]{Li23}
   Haisheng Li.
